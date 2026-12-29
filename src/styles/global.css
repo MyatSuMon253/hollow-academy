@@ -237,6 +237,51 @@ h1 {
   background: rgba(12, 10, 8, 0.72);
 }
 
+.interaction-prompt {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  transform: translateX(-50%);
+  padding: 0.55rem 0.95rem;
+  background: rgba(12, 10, 8, 0.78);
+  border: 1px solid rgba(196, 165, 116, 0.4);
+  color: #efe6d6;
+  pointer-events: none;
+}
+
+.interaction-prompt kbd {
+  min-width: 1.6rem;
+  padding: 0.15rem 0.4rem;
+  border: 1px solid rgba(239, 230, 214, 0.35);
+  border-radius: 0.3rem;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  text-align: center;
+}
+
+.interaction-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: end center;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  pointer-events: auto;
+}
+
+.interaction-panel {
+  width: min(100%, 36rem);
+  margin-bottom: 1.5rem;
+}
+
+.interaction-meta {
+  margin: 0.8rem 0 0;
+  color: rgba(239, 230, 214, 0.7);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.9rem;
+}
+
 .play-chrome p {
   margin: 0;
   padding: 0.65rem 0.95rem;

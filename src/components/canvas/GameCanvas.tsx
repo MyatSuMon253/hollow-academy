@@ -7,6 +7,8 @@ import { useGameStore } from '../../game/store'
 import { Academy } from './Academy'
 import { Courtyard } from './Courtyard'
 import { Ground } from './Ground'
+import { InteractionDemo } from './interaction/InteractionDemo'
+import { InteractionManager } from './interaction/InteractionManager'
 import { Lighting } from './Lighting'
 import { Player } from './player/Player'
 
@@ -61,7 +63,15 @@ export function GameCanvas() {
             <Ground />
             <Academy />
             <Courtyard />
-            {playing ? <Player /> : <MenuCamera />}
+            <InteractionDemo />
+            {playing ? (
+              <>
+                <Player />
+                <InteractionManager />
+              </>
+            ) : (
+              <MenuCamera />
+            )}
           </Physics>
         </Suspense>
       </Canvas>

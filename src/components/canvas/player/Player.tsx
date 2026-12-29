@@ -10,10 +10,13 @@ import { Suspense, useEffect, useMemo, useRef } from 'react'
 import { MathUtils, type Group } from 'three'
 import { PLAYER } from '../../../game/config/player'
 import { createFollowCamera } from '../../../game/player/followCamera'
+import { interactionBusy } from '../../../game/interaction/store'
 import { createPlayerMotor } from '../../../game/player/motor'
 import { usePlayerInput } from '../../../game/player/usePlayerInput'
 import { AnimatedStudent } from './AnimatedStudent'
 import { Student } from './Student'
+
+const EMPTY_KEYS = new Set<string>()
 
 export function Player() {
   const { world, rapier } = useRapier()
@@ -35,7 +38,11 @@ export function Player() {
 
   useBeforePhysicsStep(() => {
     if (!body.current || !motor.current) return
-    motor.current.step(body.current, input.current.keys, input.current.yaw)
+    motor.current.step(
+      body.current,
+      interactionBusy() ? EMPTY_KEYS : input.current.keys,
+      input.current.yaw,
+    )
     speed.current = motor.current.motion.speed
   })
 

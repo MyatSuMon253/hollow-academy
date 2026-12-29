@@ -12,9 +12,9 @@ export function PlayChrome() {
         Menu
       </button>
       <p>
-        WASD to move · Shift to sprint<br />
+        WASD to move · Shift to sprint · E to interact<br />
         Drag to look or click to lock the mouse.<br />
-        Esc releases the mouse.
+        Esc closes a panel or releases the mouse.
       </p>
     </div>
   )

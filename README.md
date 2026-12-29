@@ -1,6 +1,6 @@
 # The Hollow Academy
 
-A first-person game shell set at the edge of a sealed hall. This build is the application frame only: a full-screen 3D view, a loading screen, and a main menu. Player movement and quests are not in yet.
+A third-person game set at the edge of a sealed hall. This build includes walking, a follow camera, and courtyard interactions. Quests and inventory are not in yet.
 
 Built with React 19, TypeScript, Three.js, and Rapier.
 
@@ -25,7 +25,8 @@ Open the local URL Vite prints (usually `http://localhost:5173`).
 - Wait for the hall to finish loading.
 - Choose **Start Game** or **Settings** from the main menu.
 - Change render quality and the entrance lamps. Settings last for this visit only.
-- Drag to look around the placeholder academy. There is no walking yet.
+- Walk with WASD, sprint with Shift, and look by dragging or locking the mouse.
+- Press **E** near a statue, book, door, or NPC to inspect, read, collect a clue, or talk.
 - Return to the menu from the corner button.
 
 ## Stack
@@ -45,10 +46,12 @@ src/
   components/
     ErrorBoundary.tsx      render-failure fallback
     layout/GameShell.tsx   canvas plus interface layers
-    canvas/                scene, lights, ground, academy
-    ui/                    loading screen, menu, settings
+    canvas/                scene, lights, ground, academy, interaction demo
+    ui/                    loading screen, menu, settings, interaction panels
   game/
     store.ts               phase and settings
     types.ts
-    config/scene.ts        camera and fog
+    config/                camera, player, and interactable definitions
+    interaction/           detection, events, and runtime interaction state
+    player/                movement, input, and follow camera
 ```

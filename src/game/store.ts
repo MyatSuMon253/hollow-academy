@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { useInteractionStore } from './interaction/store'
 import type { GamePhase, RenderQuality, Settings } from './types'
 
 interface GameState {
@@ -24,8 +25,14 @@ export const useGameStore = create<GameState>((set) => ({
   setWorldReady: (worldReady) => set({ worldReady }),
   finishLoading: () =>
     set((state) => (state.phase === 'loading' ? { phase: 'menu' } : state)),
-  startGame: () => set({ phase: 'playing', settingsOpen: false }),
-  returnToMenu: () => set({ phase: 'menu', settingsOpen: false }),
+  startGame: () => {
+    useInteractionStore.getState().reset()
+    set({ phase: 'playing', settingsOpen: false })
+  },
+  returnToMenu: () => {
+    useInteractionStore.getState().reset()
+    set({ phase: 'menu', settingsOpen: false })
+  },
   openSettings: () => set({ settingsOpen: true }),
   closeSettings: () => set({ settingsOpen: false }),
   setQuality: (quality) =>
