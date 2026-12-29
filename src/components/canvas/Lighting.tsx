@@ -7,8 +7,8 @@ export function Lighting() {
 
   return (
     <>
-      <ambientLight intensity={0.16} color="#9aa4b8" />
-      <hemisphereLight args={['#8ea0b8', '#1a1410', 0.38]} />
+      <ambientLight intensity={0.48} color="#acbcdc" />
+      <hemisphereLight args={['#acc6ed', '#786554', 0.85]} />
       <directionalLight
         position={[12, 18, 8]}
         intensity={1.45}
@@ -23,7 +23,7 @@ export function Lighting() {
         shadow-camera-bottom={-18}
         shadow-bias={-0.00035}
       />
-      <directionalLight position={[-10, 6, -6]} intensity={0.22} color="#7f93b0" />
+      <directionalLight position={[-10, 6, -6]} intensity={0.75} color="#7f93b0" />
       <pointLight
         position={[0, 3.4, 4.4]}
         intensity={lamps ? 8 : 0}

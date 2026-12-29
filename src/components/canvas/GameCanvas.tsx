@@ -1,13 +1,23 @@
-import { OrbitControls } from '@react-three/drei'
-import { Canvas } from '@react-three/fiber'
+import { Canvas, useThree } from '@react-three/fiber'
 import { Physics } from '@react-three/rapier'
-import { Suspense, useEffect } from 'react'
+import { Suspense, useEffect, useLayoutEffect } from 'react'
 import { ACESFilmicToneMapping, PCFSoftShadowMap } from 'three'
 import { SCENE } from '../../game/config/scene'
 import { useGameStore } from '../../game/store'
 import { Academy } from './Academy'
+import { Courtyard } from './Courtyard'
 import { Ground } from './Ground'
 import { Lighting } from './Lighting'
+import { Player } from './player/Player'
+
+function MenuCamera() {
+  const camera = useThree((state) => state.camera)
+  useLayoutEffect(() => {
+    camera.position.set(...SCENE.camera.position)
+    camera.lookAt(...SCENE.camera.target)
+  }, [camera])
+  return null
+}
 
 function WorldReady() {
   const setWorldReady = useGameStore((state) => state.setWorldReady)
@@ -36,32 +46,24 @@ export function GameCanvas() {
           position: SCENE.camera.position,
         }}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
-        onCreated={({ gl, camera }) => {
+        onCreated={({ gl }) => {
           gl.toneMapping = ACESFilmicToneMapping
           gl.toneMappingExposure = 1.05
           gl.shadowMap.type = PCFSoftShadowMap
-          camera.lookAt(...SCENE.camera.target)
         }}
       >
         <color attach="background" args={[SCENE.background]} />
         <fog attach="fog" args={[SCENE.background, SCENE.fogNear, SCENE.fogFar]} />
         <Suspense fallback={null}>
-          <Physics gravity={[0, -9.81, 0]}>
+          <Physics gravity={[0, -9.81, 0]} timeStep={1 / 60} interpolate updatePriority={-1}>
             <WorldReady />
             <Lighting />
             <Ground />
             <Academy />
+            <Courtyard />
+            {playing ? <Player /> : <MenuCamera />}
           </Physics>
         </Suspense>
-        <OrbitControls
-          enabled={playing}
-          enablePan={false}
-          target={SCENE.camera.target}
-          maxPolarAngle={Math.PI / 2.12}
-          minDistance={8}
-          maxDistance={32}
-          enableDamping
-        />
       </Canvas>
     </div>
   )

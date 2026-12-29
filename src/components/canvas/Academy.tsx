@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { RigidBody } from '@react-three/rapier'
+import { MeshCollider, RigidBody } from '@react-three/rapier'
 import { ExtrudeGeometry, Shape } from 'three'
 import { useGameStore } from '../../game/store'
 
@@ -83,23 +83,23 @@ export function Academy() {
   const frontZ = HALL_POSITION[2] + HALL_SIZE[2] / 2
 
   return (
-    <group>
+    <RigidBody type="fixed" colliders="cuboid">
       <Stone args={[18, 0.5, 14]} position={[0, 0.25, -0.2]} color="#2a251f" />
-      <RigidBody type="fixed" colliders="cuboid" position={HALL_POSITION}>
-        <mesh castShadow receiveShadow>
-          <boxGeometry args={HALL_SIZE} />
-          <meshStandardMaterial color="#3e372f" roughness={0.9} metalness={0.03} />
-        </mesh>
-      </RigidBody>
+      <mesh castShadow receiveShadow position={HALL_POSITION}>
+        <boxGeometry args={HALL_SIZE} />
+        <meshStandardMaterial color="#3e372f" roughness={0.9} metalness={0.03} />
+      </mesh>
       <Stone args={[4.8, 3.2, 6.2]} position={[-8.4, 2.1, -1.2]} color="#38322c" />
       <Stone args={[4.8, 3.2, 6.2]} position={[8.4, 2.1, -1.2]} color="#38322c" />
       <Roof />
       <Tower x={-6.8} />
       <Tower x={6.8} />
 
-      {[-4.2, -1.4, 1.4, 4.2].map((x) => (
-        <Column key={x} position={[x, 3.05, frontZ + 0.7]} />
-      ))}
+      <MeshCollider type="hull">
+        {[-4.2, -1.4, 1.4, 4.2].map((x) => (
+          <Column key={x} position={[x, 3.05, frontZ + 0.7]} />
+        ))}
+      </MeshCollider>
 
       <Stone args={[1.7, 2.8, 0.28]} position={[0, 1.9, frontZ + 0.08]} color="#120e0c" />
       <Stone args={[2.5, 0.28, 0.4]} position={[0, 3.45, frontZ + 0.16]} color="#a68456" />
@@ -109,16 +109,17 @@ export function Academy() {
       <Window position={[-6.05, 4.15, 0.2]} />
       <Window position={[6.05, 4.15, 0.2]} />
 
-      <Stone args={[4.4, 0.22, 1.2]} position={[0, 0.61, 5.15]} color="#4a433b" />
-      <Stone args={[3.6, 0.22, 1.05]} position={[0, 0.83, 5.85]} color="#514a41" />
-      <Stone args={[2.8, 0.22, 0.9]} position={[0, 1.05, 6.45]} color="#574f46" />
+      <Stone args={[2.9, 0.35, 0.65]} position={[0, 0.175, 7.125]} color="#4a433b" />
+      <Stone args={[2.9, 0.2, 0.65]} position={[0, 0.1, 7.775]} color="#574f46" />
 
-      <mesh position={[0, 2.35, 7.6]} rotation={[0, 0, Math.PI]} castShadow>
-        <torusGeometry args={[1.7, 0.16, 10, 28, Math.PI]} />
-        <meshStandardMaterial color="#a68456" roughness={0.45} metalness={0.35} />
-      </mesh>
+      <MeshCollider type="trimesh">
+        <mesh position={[0, 2.35, 7.6]} castShadow>
+          <torusGeometry args={[1.7, 0.16, 10, 28, Math.PI]} />
+          <meshStandardMaterial color="#a68456" roughness={0.45} metalness={0.35} />
+        </mesh>
+      </MeshCollider>
       <Stone args={[0.42, 2.5, 0.42]} position={[-1.7, 1.25, 7.6]} color="#3a342e" />
       <Stone args={[0.42, 2.5, 0.42]} position={[1.7, 1.25, 7.6]} color="#3a342e" />
-    </group>
+    </RigidBody>
   )
 }

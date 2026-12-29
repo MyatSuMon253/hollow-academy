@@ -18,8 +18,8 @@ export function MainMenu() {
           <p className="eyebrow">A sealed hall</p>
           <h1 id="menu-title">The Hollow Academy</h1>
           <p className="lede">
-            The vestibule is quiet. Walk the grounds in a later rite. For now, the
-            academy is only a shape in the dark.
+            The hall is sealed. Beyond the arch, a light still burns.
+            Explore the academy grounds.
           </p>
           <div className="menu-actions">
             <button type="button" className="primary" onClick={startGame}>

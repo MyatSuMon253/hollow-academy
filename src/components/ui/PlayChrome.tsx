@@ -11,7 +11,11 @@ export function PlayChrome() {
       <button type="button" className="ghost" onClick={returnToMenu}>
         Menu
       </button>
-      <p>Drag to look around the grounds. Walking is not in this build yet.</p>
+      <p>
+        WASD to move · Shift to sprint<br />
+        Drag to look or click to lock the mouse.<br />
+        Esc releases the mouse.
+      </p>
     </div>
   )
 }

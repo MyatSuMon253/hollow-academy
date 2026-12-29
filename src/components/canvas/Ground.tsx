@@ -9,10 +9,12 @@ export function Ground() {
           <meshStandardMaterial color="#14110f" roughness={1} />
         </mesh>
       </RigidBody>
-      <mesh receiveShadow position={[0, 0.03, 12]}>
-        <boxGeometry args={[3.6, 0.06, 20]} />
-        <meshStandardMaterial color="#2b251f" roughness={0.96} />
-      </mesh>
+      <RigidBody type="fixed" colliders="cuboid" position={[0, 0.03, 12]}>
+        <mesh receiveShadow>
+          <boxGeometry args={[3.6, 0.06, 20]} />
+          <meshStandardMaterial color="#3e3936" roughness={0.96} />
+        </mesh>
+      </RigidBody>
       <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
         <ringGeometry args={[10.5, 11.1, 48]} />
         <meshStandardMaterial color="#221e1a" roughness={1} />
