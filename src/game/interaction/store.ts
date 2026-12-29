@@ -1,10 +1,12 @@
 import { create } from 'zustand'
 import { INTERACTABLES } from '../config/interactables'
+import { useQuestStore } from '../quest/store'
 import type {
   ClueRecord,
   DialogueView,
   DoorState,
   InspectionView,
+  PuzzleView,
 } from './types'
 
 interface InteractionState {
@@ -12,6 +14,7 @@ interface InteractionState {
   promptText: string | null
   inspection: InspectionView | null
   dialogue: DialogueView | null
+  puzzle: PuzzleView | null
   clues: ClueRecord[]
   doors: Record<string, DoorState>
   collectedIds: string[]
@@ -22,8 +25,12 @@ interface InteractionState {
   openDialogue: (view: DialogueView) => void
   advanceDialogue: () => void
   closeDialogue: () => void
+  openPuzzle: (view: PuzzleView) => void
+  setPuzzleGuess: (guess: string[]) => void
+  closePuzzle: () => void
   collectClue: (clue: ClueRecord, interactableId: string) => void
   setDoor: (id: string, patch: Partial<DoorState>) => void
+  hydrate: (save: { clues: ClueRecord[]; collectedIds: string[]; doors: Record<string, DoorState> }) => void
   reset: () => void
 }
 
@@ -42,6 +49,7 @@ const empty = {
   promptText: null,
   inspection: null,
   dialogue: null,
+  puzzle: null,
   clues: [] as ClueRecord[],
   collectedIds: [] as string[],
 }
@@ -55,11 +63,11 @@ export const useInteractionStore = create<InteractionState>((set) => ({
         ? state
         : { promptId, promptText },
     ),
-  openInspection: (inspection) => set({ inspection, dialogue: null, promptId: null, promptText: null }),
+  openInspection: (inspection) => set({ inspection, dialogue: null, puzzle: null, promptId: null, promptText: null }),
   setInspectionPage: (page) =>
     set((state) => (state.inspection ? { inspection: { ...state.inspection, page } } : state)),
   closeInspection: () => set({ inspection: null }),
-  openDialogue: (dialogue) => set({ dialogue, inspection: null, promptId: null, promptText: null }),
+  openDialogue: (dialogue) => set({ dialogue, inspection: null, puzzle: null, promptId: null, promptText: null }),
   advanceDialogue: () =>
     set((state) => {
       if (!state.dialogue) return state
@@ -68,6 +76,10 @@ export const useInteractionStore = create<InteractionState>((set) => ({
       return { dialogue: { ...state.dialogue, index } }
     }),
   closeDialogue: () => set({ dialogue: null }),
+  openPuzzle: (puzzle) => set({ puzzle, inspection: null, dialogue: null, promptId: null, promptText: null }),
+  setPuzzleGuess: (guess) =>
+    set((state) => (state.puzzle ? { puzzle: { ...state.puzzle, guess } } : state)),
+  closePuzzle: () => set({ puzzle: null }),
   collectClue: (clue, interactableId) =>
     set((state) => ({
       clues: state.clues.some((entry) => entry.id === clue.id) ? state.clues : [...state.clues, clue],
@@ -79,10 +91,22 @@ export const useInteractionStore = create<InteractionState>((set) => ({
     set((state) => ({
       doors: { ...state.doors, [id]: { ...state.doors[id], ...patch } },
     })),
+  hydrate: ({ clues, collectedIds, doors }) =>
+    set({
+      ...empty,
+      clues,
+      collectedIds,
+      doors: { ...initialDoors(), ...doors },
+    }),
   reset: () => set({ ...empty, doors: initialDoors() }),
 }))
 
 export function interactionBusy() {
   const state = useInteractionStore.getState()
-  return Boolean(state.inspection || state.dialogue)
+  return Boolean(
+    state.inspection ||
+    state.dialogue ||
+    state.puzzle ||
+    useQuestStore.getState().journalOpen,
+  )
 }

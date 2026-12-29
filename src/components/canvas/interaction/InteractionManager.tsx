@@ -16,13 +16,7 @@ export function InteractionManager() {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.repeat) return
-      if (event.code === 'Escape') {
-        const store = useInteractionStore.getState()
-        store.closeInspection()
-        store.closeDialogue()
-        return
-      }
-      if (event.code !== 'KeyE' || interactionBusy()) return
+      if (event.code !== 'KeyE' || interactionBusy() || useGameStore.getState().phase === 'paused') return
       pressed.current = true
     }
     window.addEventListener('keydown', onKey)
@@ -32,7 +26,7 @@ export function InteractionManager() {
   useFrame(() => {
     if (useGameStore.getState().phase !== 'playing') return
     const store = useInteractionStore.getState()
-    if (store.inspection || store.dialogue) {
+    if (store.inspection || store.dialogue || store.puzzle) {
       store.setPrompt(null, null)
       focused.current = null
       pressed.current = false

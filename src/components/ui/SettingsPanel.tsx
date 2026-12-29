@@ -10,23 +10,32 @@ const QUALITIES: { value: RenderQuality; label: string }[] = [
 export function SettingsPanel() {
   const quality = useGameStore((state) => state.settings.quality)
   const lamps = useGameStore((state) => state.settings.lamps)
+  const volume = useGameStore((state) => state.settings.volume)
+  const phase = useGameStore((state) => state.phase)
   const setQuality = useGameStore((state) => state.setQuality)
   const setLamps = useGameStore((state) => state.setLamps)
+  const setVolume = useGameStore((state) => state.setVolume)
   const closeSettings = useGameStore((state) => state.closeSettings)
+  const setPausePanel = useGameStore((state) => state.setPausePanel)
+
+  const close = () => {
+    if (phase === 'paused') setPausePanel('root')
+    else closeSettings()
+  }
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.code === 'Escape') closeSettings()
+      if (event.code === 'Escape' && phase !== 'paused') closeSettings()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [closeSettings])
+  }, [closeSettings, phase])
 
   return (
     <section className="panel" aria-labelledby="settings-title">
       <p className="eyebrow">Preferences</p>
       <h1 id="settings-title">Settings</h1>
-      <p className="lede">Kept for this visit only. Nothing is written to disk.</p>
+      <p className="lede">Graphics, lamps, and volume are kept on this device.</p>
 
       <fieldset className="setting">
         <legend>Render quality</legend>
@@ -55,8 +64,20 @@ export function SettingsPanel() {
         <span>Entrance lamps</span>
       </label>
 
+      <label className="setting">
+        <span>Volume</span>
+        <input
+          type="range"
+          min="0"
+          max="1"
+          step="0.05"
+          value={volume}
+          onChange={(event) => setVolume(Number(event.target.value))}
+        />
+      </label>
+
       <div className="menu-actions">
-        <button type="button" className="primary" onClick={closeSettings}>
+        <button type="button" className="primary" onClick={close}>
           Back
         </button>
       </div>

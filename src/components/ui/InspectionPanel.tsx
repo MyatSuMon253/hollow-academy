@@ -18,7 +18,7 @@ export function InspectionPanel() {
 
   return (
     <div className="interaction-overlay">
-      <section className="panel interaction-panel" aria-labelledby="inspection-title">
+      <section className="panel interaction-panel inspect-enter" aria-labelledby="inspection-title">
         <p className="eyebrow">Inspection</p>
         <h1 id="inspection-title">{inspection.title}</h1>
         <p className="lede">{page}</p>

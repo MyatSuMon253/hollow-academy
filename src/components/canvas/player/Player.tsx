@@ -9,6 +9,8 @@ import {
 import { Suspense, useEffect, useMemo, useRef } from 'react'
 import { MathUtils, type Group } from 'three'
 import { PLAYER } from '../../../game/config/player'
+import { playerPose } from '../../../game/player/pose'
+import { useGameStore } from '../../../game/store'
 import { createFollowCamera } from '../../../game/player/followCamera'
 import { interactionBusy } from '../../../game/interaction/store'
 import { createPlayerMotor } from '../../../game/player/motor'
@@ -26,6 +28,7 @@ export function Player() {
   const input = usePlayerInput()
   const speed = useRef(0)
   const follow = useMemo(() => createFollowCamera({ world, rapier }), [world, rapier])
+  const spawn = useGameStore((state) => state.spawn)
 
   useEffect(() => {
     const controller = createPlayerMotor(world)
@@ -40,10 +43,16 @@ export function Player() {
     if (!body.current || !motor.current) return
     motor.current.step(
       body.current,
-      interactionBusy() ? EMPTY_KEYS : input.current.keys,
+      interactionBusy() || useGameStore.getState().phase === 'paused'
+        ? EMPTY_KEYS
+        : input.current.keys,
       input.current.yaw,
     )
     speed.current = motor.current.motion.speed
+    const translation = body.current.translation()
+    playerPose.position = [translation.x, translation.y, translation.z]
+    playerPose.yaw = motor.current.motion.yaw
+    playerPose.speed = motor.current.motion.speed
   })
 
   useFrame(({ camera }, dt) => {
@@ -55,16 +64,20 @@ export function Player() {
     follow(camera, body.current, avatar.current, input.current, dt)
   })
 
+  useEffect(() => {
+    input.current.yaw = spawn.yaw
+  }, [input, spawn.yaw])
+
   return (
     <RigidBody
       ref={body}
       type="kinematicPosition"
-      position={PLAYER.spawn.position}
+      position={spawn.position}
       colliders={false}
       canSleep={false}
     >
       <CapsuleCollider args={[PLAYER.capsule.halfHeight, PLAYER.capsule.radius]} />
-      <group ref={avatar} name="Player" rotation={[0, PLAYER.spawn.yaw, 0]}>
+      <group ref={avatar} name="Player" rotation={[0, spawn.yaw, 0]}>
         {PLAYER.modelUrl ? (
           <Suspense fallback={<Student speed={speed} />}>
             <AnimatedStudent url={PLAYER.modelUrl} speed={speed} />

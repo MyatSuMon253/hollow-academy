@@ -1,4 +1,36 @@
+import { useFrame } from '@react-three/fiber'
+import { useRef } from 'react'
+import type { PointLight } from 'three'
 import { useGameStore } from '../../game/store'
+
+function FlickerLamp({
+  position,
+  base,
+  distance,
+  castShadow,
+}: {
+  position: [number, number, number]
+  base: number
+  distance: number
+  castShadow?: boolean
+}) {
+  const light = useRef<PointLight>(null)
+  useFrame(({ clock }) => {
+    if (!light.current) return
+    light.current.intensity = base * (0.92 + Math.sin(clock.elapsedTime * 7.3) * 0.08)
+  })
+  return (
+    <pointLight
+      ref={light}
+      position={position}
+      intensity={base}
+      distance={distance}
+      decay={2}
+      color="#e7b56a"
+      castShadow={castShadow}
+    />
+  )
+}
 
 export function Lighting() {
   const quality = useGameStore((state) => state.settings.quality)
@@ -24,12 +56,10 @@ export function Lighting() {
         shadow-bias={-0.00035}
       />
       <directionalLight position={[-10, 6, -6]} intensity={0.75} color="#7f93b0" />
-      <pointLight
+      <FlickerLamp
         position={[0, 3.4, 4.4]}
-        intensity={lamps ? 8 : 0}
+        base={lamps ? 8 : 0}
         distance={14}
-        decay={2}
-        color="#e7b56a"
         castShadow={quality === 'high' && lamps}
       />
       <pointLight

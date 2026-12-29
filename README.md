@@ -1,6 +1,6 @@
 # The Hollow Academy
 
-A third-person game set at the edge of a sealed hall. This build includes walking, a follow camera, and courtyard interactions. Quests and inventory are not in yet.
+A third-person game set at the edge of a sealed hall. This build includes walking, courtyard interactions, and Chapter 01: The Bell Beneath the Academy.
 
 Built with React 19, TypeScript, Three.js, and Rapier.
 
@@ -23,11 +23,14 @@ Open the local URL Vite prints (usually `http://localhost:5173`).
 ## What you can do
 
 - Wait for the hall to finish loading.
-- Choose **Start Game** or **Settings** from the main menu.
-- Change render quality and the entrance lamps. Settings last for this visit only.
+- Choose **Continue**, **New Game**, or **Settings** from the main menu.
+- Change render quality, entrance lamps, and volume. Settings are kept on this device.
 - Walk with WASD, sprint with Shift, and look by dragging or locking the mouse.
-- Press **E** near a statue, book, door, or NPC to inspect, read, collect a clue, or talk.
-- Return to the menu from the corner button.
+- Press **E** near a symbol, caretaker, book, clue, puzzle, or door.
+- Press **J** to open the journal, or **Esc** to pause.
+- From pause, open the journal, inventory, map, or settings.
+- Follow Chapter 01 from the courtyard mark to the Hidden Archive.
+- Progress saves at courtyard, library, and archive checkpoints, and when returning to the menu.
 
 ## Stack
 
@@ -46,12 +49,15 @@ src/
   components/
     ErrorBoundary.tsx      render-failure fallback
     layout/GameShell.tsx   canvas plus interface layers
-    canvas/                scene, lights, ground, academy, interaction demo
-    ui/                    loading screen, menu, settings, interaction panels
+    canvas/                scene, lights, ground, academy, chapter objects
+    ui/                    menus, HUD, journal, inventory, map, settings, and interaction panels
   game/
-    store.ts               phase and settings
+    store.ts               phase, pause, and settings
     types.ts
-    config/                camera, player, and interactable definitions
+    config/                camera, player, interactables, quests, and checkpoints
     interaction/           detection, events, and runtime interaction state
+    quest/                 event-driven quest progress and journal state
+    save/                  versioned local save validation and storage
+    audio/                 ambient, footstep, and door sounds
     player/                movement, input, and follow camera
 ```

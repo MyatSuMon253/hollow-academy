@@ -4,7 +4,9 @@ import { SettingsPanel } from './SettingsPanel'
 export function MainMenu() {
   const phase = useGameStore((state) => state.phase)
   const settingsOpen = useGameStore((state) => state.settingsOpen)
+  const hasSave = useGameStore((state) => state.hasSave)
   const startGame = useGameStore((state) => state.startGame)
+  const continueGame = useGameStore((state) => state.continueGame)
   const openSettings = useGameStore((state) => state.openSettings)
 
   if (phase !== 'menu') return null
@@ -18,12 +20,17 @@ export function MainMenu() {
           <p className="eyebrow">A sealed hall</p>
           <h1 id="menu-title">The Hollow Academy</h1>
           <p className="lede">
-            The hall is sealed. Beyond the arch, a light still burns.
-            Explore the academy grounds.
+            A mark has appeared on the courtyard stones.
+            Chapter 01: The Bell Beneath the Academy.
           </p>
           <div className="menu-actions">
-            <button type="button" className="primary" onClick={startGame}>
-              Start Game
+            {hasSave && (
+              <button type="button" className="primary" onClick={() => continueGame()}>
+                Continue
+              </button>
+            )}
+            <button type="button" className={hasSave ? 'ghost' : 'primary'} onClick={startGame}>
+              {hasSave ? 'New Game' : 'Start Game'}
             </button>
             <button type="button" className="ghost" onClick={openSettings}>
               Settings

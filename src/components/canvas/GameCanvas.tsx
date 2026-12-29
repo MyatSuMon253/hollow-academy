@@ -7,10 +7,13 @@ import { useGameStore } from '../../game/store'
 import { Academy } from './Academy'
 import { Courtyard } from './Courtyard'
 import { Ground } from './Ground'
-import { InteractionDemo } from './interaction/InteractionDemo'
+import { ChapterScene } from './chapter/ChapterScene'
+import { CheckpointTracker } from './CheckpointTracker'
 import { InteractionManager } from './interaction/InteractionManager'
+import { SaveBridge } from './SaveBridge'
 import { Lighting } from './Lighting'
 import { Player } from './player/Player'
+import { QuestDirector } from './quest/QuestDirector'
 
 function MenuCamera() {
   const camera = useThree((state) => state.camera)
@@ -33,7 +36,7 @@ function WorldReady() {
 }
 
 export function GameCanvas() {
-  const playing = useGameStore((state) => state.phase === 'playing')
+  const playing = useGameStore((state) => state.phase === 'playing' || state.phase === 'paused')
   const quality = useGameStore((state) => state.settings.quality)
 
   return (
@@ -63,11 +66,14 @@ export function GameCanvas() {
             <Ground />
             <Academy />
             <Courtyard />
-            <InteractionDemo />
+            <ChapterScene />
             {playing ? (
               <>
                 <Player />
                 <InteractionManager />
+                <QuestDirector />
+                <CheckpointTracker />
+                <SaveBridge />
               </>
             ) : (
               <MenuCamera />

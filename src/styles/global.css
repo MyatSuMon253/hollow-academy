@@ -162,10 +162,10 @@ h1 {
 
 .loading-bar span {
   display: block;
-  width: 32%;
+  width: 8%;
   height: 100%;
   background: #c4a574;
-  animation: settle 1.4s ease forwards;
+  transition: width 180ms ease;
 }
 
 .loading-bar span.ready {
@@ -273,6 +273,102 @@ h1 {
 .interaction-panel {
   width: min(100%, 36rem);
   margin-bottom: 1.5rem;
+}
+
+.journal-overlay {
+  place-items: center;
+}
+
+.journal-panel {
+  width: min(100%, 40rem);
+  max-height: min(86vh, 44rem);
+  overflow: auto;
+  margin-bottom: 0;
+}
+
+.journal-panel h2 {
+  margin: 1.1rem 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #e7c98a;
+}
+
+.journal-list {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.journal-list li + li {
+  margin-top: 0.4rem;
+}
+
+.journal-list .done {
+  color: rgba(239, 230, 214, 0.62);
+}
+
+.quest-hud {
+  position: absolute;
+  left: clamp(0.75rem, 2vw, 1.1rem);
+  bottom: 1.1rem;
+  max-width: 18rem;
+  padding: 0.7rem 0.9rem;
+  background: rgba(12, 10, 8, 0.72);
+  border-left: 2px solid #c4a574;
+  pointer-events: none;
+}
+
+.quest-hud strong,
+.quest-hud p {
+  display: block;
+  margin: 0.15rem 0 0;
+}
+
+.academy-map {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.inspect-enter {
+  animation: inspect-in 180ms ease-out;
+}
+
+@keyframes inspect-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.quest-notice {
+  position: absolute;
+  top: 5.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: min(90vw, 22rem);
+  padding: 0.7rem 1rem;
+  background: rgba(12, 10, 8, 0.82);
+  border: 1px solid rgba(196, 165, 116, 0.4);
+  text-align: center;
+  pointer-events: none;
+}
+
+.quest-notice p {
+  margin: 0;
+}
+
+.puzzle-row {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.puzzle-seal {
+  min-width: 5.2rem;
 }
 
 .interaction-meta {

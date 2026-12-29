@@ -1,4 +1,3 @@
-import { INTERACTION_BINDINGS } from '../config/interactables.ts'
 import { emitInteraction } from './events.ts'
 import { useInteractionStore } from './store.ts'
 import type { InteractableDefinition } from './types.ts'
@@ -52,7 +51,6 @@ export function activateInteractable(definition: InteractableDefinition) {
       kind: definition.kind,
       payload: { clueId: definition.clue.id },
     })
-    applyBindings('clue:collected', definition.clue.id)
     return
   }
 
@@ -85,6 +83,24 @@ export function activateInteractable(definition: InteractableDefinition) {
       index: 0,
     })
     emitInteraction({ type: 'npc:talk', interactableId: definition.id, kind: definition.kind })
+    return
+  }
+
+  if (definition.kind === 'puzzle' && definition.puzzle) {
+    store.openPuzzle({
+      interactableId: definition.id,
+      puzzleId: definition.puzzle.id,
+      title: definition.title,
+      symbols: definition.puzzle.symbols,
+      solution: definition.puzzle.solution,
+      guess: definition.puzzle.solution.map(() => definition.puzzle!.symbols[0]),
+    })
+    emitInteraction({
+      type: 'puzzle:opened',
+      interactableId: definition.id,
+      kind: definition.kind,
+      payload: { puzzleId: definition.puzzle.id },
+    })
   }
 }
 
@@ -99,19 +115,19 @@ export function collectInspectionClue() {
     kind: 'book',
     payload: { clueId: clue.id },
   })
-  applyBindings('clue:collected', clue.id)
 }
 
-function applyBindings(eventType: string, clueId: string) {
-  for (const binding of INTERACTION_BINDINGS) {
-    if (binding.on === eventType && binding.clueId === clueId) {
-      useInteractionStore.getState().setDoor(binding.unlockDoor, { locked: false })
-      emitInteraction({
-        type: 'door:unlocked',
-        interactableId: binding.unlockDoor,
-        kind: 'door',
-        payload: { clueId },
-      })
-    }
-  }
+export function submitPuzzle() {
+  const puzzle = useInteractionStore.getState().puzzle
+  if (!puzzle) return false
+  const solved = puzzle.guess.every((symbol, index) => symbol === puzzle.solution[index])
+  if (!solved) return false
+  useInteractionStore.getState().closePuzzle()
+  emitInteraction({
+    type: 'puzzle:solved',
+    interactableId: puzzle.interactableId,
+    kind: 'puzzle',
+    payload: { puzzleId: puzzle.puzzleId },
+  })
+  return true
 }

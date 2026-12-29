@@ -1,4 +1,4 @@
-export type InteractableKind = 'inspect' | 'clue' | 'book' | 'door' | 'npc'
+export type InteractableKind = 'inspect' | 'clue' | 'book' | 'door' | 'npc' | 'puzzle'
 
 export interface DialogueLine {
   speaker: string
@@ -26,6 +26,11 @@ export interface InteractableDefinition {
   lockedPrompt?: string
   unlockedPrompt?: string
   dialogue?: readonly DialogueLine[]
+  puzzle?: {
+    id: string
+    symbols: readonly string[]
+    solution: readonly string[]
+  }
 }
 
 export interface InteractionEvent {
@@ -66,4 +71,13 @@ export interface DialogueView {
   interactableId: string
   lines: readonly DialogueLine[]
   index: number
+}
+
+export interface PuzzleView {
+  interactableId: string
+  puzzleId: string
+  title: string
+  symbols: readonly string[]
+  solution: readonly string[]
+  guess: string[]
 }
