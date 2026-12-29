@@ -1,6 +1,7 @@
 import { useFrame } from '@react-three/fiber'
 import { useRef } from 'react'
 import type { PointLight } from 'three'
+import { QUALITY_PRESETS } from '../../game/graphics/quality'
 import { useGameStore } from '../../game/store'
 
 function FlickerLamp({
@@ -35,7 +36,8 @@ function FlickerLamp({
 export function Lighting() {
   const quality = useGameStore((state) => state.settings.quality)
   const lamps = useGameStore((state) => state.settings.lamps)
-  const mapSize = quality === 'high' ? 2048 : 512
+  const preset = QUALITY_PRESETS[quality]
+  const mapSize = preset.shadowMapSize
 
   return (
     <>
@@ -45,7 +47,7 @@ export function Lighting() {
         position={[12, 18, 8]}
         intensity={1.45}
         color="#f3e4c8"
-        castShadow
+        castShadow={preset.shadows}
         shadow-mapSize={[mapSize, mapSize]}
         shadow-camera-near={2}
         shadow-camera-far={42}
@@ -60,7 +62,7 @@ export function Lighting() {
         position={[0, 3.4, 4.4]}
         base={lamps ? 8 : 0}
         distance={14}
-        castShadow={quality === 'high' && lamps}
+        castShadow={preset.pointLightShadows && lamps}
       />
       <pointLight
         position={[-6.8, 7.4, 3.2]}

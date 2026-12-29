@@ -20,11 +20,13 @@ Open the local URL Vite prints (usually `http://localhost:5173`).
 | `npm run build` | Typecheck, then build to `dist/` |
 | `npm run preview` | Serve the production build |
 
+Deploy the `dist/` folder from `npm run build`. The game needs WebGL2.
+
 ## What you can do
 
 - Wait for the hall to finish loading.
 - Choose **Continue**, **New Game**, or **Settings** from the main menu.
-- Change render quality, entrance lamps, and volume. Settings are kept on this device.
+- Change render quality, entrance lamps, and volume. Performance turns shadows off. Settings are kept on this device.
 - Walk with WASD, sprint with Shift, and look by dragging or locking the mouse.
 - Press **E** near a symbol, caretaker, book, clue, puzzle, or door.
 - Press **J** to open the journal, or **Esc** to pause.
@@ -49,7 +51,7 @@ src/
   components/
     ErrorBoundary.tsx      render-failure fallback
     layout/GameShell.tsx   canvas plus interface layers
-    canvas/                scene, lights, ground, academy, chapter objects
+    canvas/                scene, lights, shared meshes, lazy GLB props
     ui/                    menus, HUD, journal, inventory, map, settings, and interaction panels
   game/
     store.ts               phase, pause, and settings

@@ -344,6 +344,22 @@ h1 {
   }
 }
 
+.asset-notice {
+  position: absolute;
+  left: 50%;
+  top: 5.4rem;
+  transform: translateX(-50%);
+  padding: 0.55rem 0.85rem;
+  background: rgba(12, 10, 8, 0.82);
+  border: 1px solid rgba(196, 165, 116, 0.4);
+  pointer-events: none;
+  text-align: center;
+}
+
+.asset-notice p {
+  margin: 0;
+}
+
 .quest-notice {
   position: absolute;
   top: 5.4rem;

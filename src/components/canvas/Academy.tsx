@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { MeshCollider, RigidBody } from '@react-three/rapier'
 import { ExtrudeGeometry, Shape } from 'three'
 import { useGameStore } from '../../game/store'
+import { boxGeometry, cylinderGeometry, stoneMaterial } from './shared/kit'
 
 const HALL_POSITION: [number, number, number] = [0, 3.3, -0.4]
 const HALL_SIZE: [number, number, number] = [12, 5.6, 8]
@@ -16,19 +17,25 @@ function Stone({
   color?: string
 }) {
   return (
-    <mesh castShadow receiveShadow position={position}>
-      <boxGeometry args={args} />
-      <meshStandardMaterial color={color} roughness={0.88} metalness={0.04} />
-    </mesh>
+    <mesh
+      castShadow
+      receiveShadow
+      position={position}
+      geometry={boxGeometry(...args)}
+      material={stoneMaterial(color)}
+    />
   )
 }
 
 function Column({ position }: { position: [number, number, number] }) {
   return (
-    <mesh castShadow receiveShadow position={position}>
-      <cylinderGeometry args={[0.28, 0.34, 5.1, 12]} />
-      <meshStandardMaterial color="#4a433c" roughness={0.78} />
-    </mesh>
+    <mesh
+      castShadow
+      receiveShadow
+      position={position}
+      geometry={cylinderGeometry(0.28, 0.34, 5.1, 12)}
+      material={stoneMaterial('#4a433c', 0.78)}
+    />
   )
 }
 

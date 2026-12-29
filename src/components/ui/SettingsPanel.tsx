@@ -35,7 +35,10 @@ export function SettingsPanel() {
     <section className="panel" aria-labelledby="settings-title">
       <p className="eyebrow">Preferences</p>
       <h1 id="settings-title">Settings</h1>
-      <p className="lede">Graphics, lamps, and volume are kept on this device.</p>
+      <p className="lede">
+        Performance turns off shadows and lowers pixel density. High keeps sharper lighting.
+        These choices stay on this device.
+      </p>
 
       <fieldset className="setting">
         <legend>Render quality</legend>

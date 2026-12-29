@@ -4,6 +4,8 @@ import { useRef } from 'react'
 import type { Mesh } from 'three'
 import { InteractableDoor } from '../interaction/InteractableDoor'
 import { InteractableObject } from '../interaction/InteractableObject'
+import { LazyGlb } from '../assets/LazyGlb'
+import { boxGeometry, stoneMaterial } from '../shared/kit'
 
 function SymbolMark() {
   const ring = useRef<Mesh>(null)
@@ -32,10 +34,7 @@ function Wall({
 }) {
   return (
     <RigidBody type="fixed" colliders="cuboid" position={position}>
-      <mesh castShadow receiveShadow>
-        <boxGeometry args={size} />
-        <meshStandardMaterial color={color} roughness={0.88} />
-      </mesh>
+      <mesh castShadow receiveShadow geometry={boxGeometry(...size)} material={stoneMaterial(color)} />
     </RigidBody>
   )
 }
@@ -144,6 +143,7 @@ export function ChapterScene() {
       </mesh>
       <pointLight position={[-15, 2.4, 5.2]} intensity={7} distance={9} color="#d7a15a" />
 
+      <LazyGlb id="library-shelf" position={[-18.4, 0, 14.6]} />
       <InteractableDoor id="hidden-archive-door" position={[-15.7, 0, 8]} />
 
       <InteractableObject id="archive-secret" position={[-15, 0, 4.1]} collider={[0.45, 0.55, 0.4]}>
