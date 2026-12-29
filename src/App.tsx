@@ -1,12 +1,5 @@
-import { GameCanvas } from './components/canvas/GameCanvas'
-import { GameUI } from './components/ui/GameUI'
+import { GameShell } from './components/layout/GameShell'
 
 export function App() {
-  return (
-    <div className="app">
-      <GameCanvas />
-      <div className="vignette" />
-      <GameUI />
-    </div>
-  )
+  return <GameShell />
 }

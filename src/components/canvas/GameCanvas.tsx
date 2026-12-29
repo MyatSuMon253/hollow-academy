@@ -1,76 +1,67 @@
+import { OrbitControls } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { Physics } from '@react-three/rapier'
 import { Suspense, useEffect } from 'react'
 import { ACESFilmicToneMapping, PCFSoftShadowMap } from 'three'
+import { SCENE } from '../../game/config/scene'
 import { useGameStore } from '../../game/store'
-import { requestLookLock } from '../ui/look'
-import { Atmosphere } from './Atmosphere'
-import { Elowen } from './Elowen'
-import { FollowCamera } from './FollowCamera'
-import { Furnishings } from './Furnishings'
-import { Gate } from './Gate'
-import { Hall } from './Hall'
-import { Lights } from './Lights'
-import { Player } from './Player'
-import { Sanctum } from './Sanctum'
-import { Sigils } from './Sigils'
+import { Academy } from './Academy'
+import { Ground } from './Ground'
+import { Lighting } from './Lighting'
 
 function WorldReady() {
   const setWorldReady = useGameStore((state) => state.setWorldReady)
+
   useEffect(() => {
     setWorldReady(true)
     return () => setWorldReady(false)
   }, [setWorldReady])
+
   return null
 }
 
-function onPointerDown(): void {
-  const state = useGameStore.getState()
-  const modal = Boolean(
-    state.dialogueNodeId ||
-      state.examine ||
-      state.placementOpen ||
-      state.questLogOpen ||
-      state.inventoryOpen ||
-      (state.crossedThreshold && !state.completionDismissed),
-  )
-  if (state.phase === 'playing' && !modal) requestLookLock()
-}
-
 export function GameCanvas() {
-  const session = useGameStore((state) => state.session)
+  const playing = useGameStore((state) => state.phase === 'playing')
+  const quality = useGameStore((state) => state.settings.quality)
 
   return (
     <div className="viewport">
       <Canvas
         shadows
-        dpr={[1, 1.5]}
-        camera={{ fov: 46, near: 0.08, far: 80, position: [0, 2.4, 14] }}
+        dpr={quality === 'high' ? [1, 1.5] : 1}
+        camera={{
+          fov: SCENE.camera.fov,
+          near: SCENE.camera.near,
+          far: SCENE.camera.far,
+          position: SCENE.camera.position,
+        }}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
-        onPointerDown={onPointerDown}
-        onCreated={({ gl }) => {
+        onCreated={({ gl, camera }) => {
           gl.toneMapping = ACESFilmicToneMapping
-          gl.toneMappingExposure = 1.02
+          gl.toneMappingExposure = 1.05
           gl.shadowMap.type = PCFSoftShadowMap
+          camera.lookAt(...SCENE.camera.target)
         }}
       >
-        <color attach="background" args={['#0b0d12']} />
-        <fog attach="fog" args={['#0b0d12', 12, 36]} />
+        <color attach="background" args={[SCENE.background]} />
+        <fog attach="fog" args={[SCENE.background, SCENE.fogNear, SCENE.fogFar]} />
         <Suspense fallback={null}>
-          <Physics key={session} gravity={[0, -18, 0]} timeStep={1 / 60}>
+          <Physics gravity={[0, -9.81, 0]}>
             <WorldReady />
-            <Lights />
-            <Hall />
-            <Furnishings />
-            <Gate />
-            <Sanctum />
-            <Sigils />
-            <Elowen />
-            <Player />
-            <FollowCamera />
+            <Lighting />
+            <Ground />
+            <Academy />
           </Physics>
         </Suspense>
-        <Atmosphere />
+        <OrbitControls
+          enabled={playing}
+          enablePan={false}
+          target={SCENE.camera.target}
+          maxPolarAngle={Math.PI / 2.12}
+          minDistance={8}
+          maxDistance={32}
+          enableDamping
+        />
       </Canvas>
     </div>
   )
